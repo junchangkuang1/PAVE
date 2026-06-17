@@ -1,0 +1,37 @@
+seed: 2025
+text_embeddings:
+
+data:
+  manifest: splits/brats2019_20p.json
+  patch_size: [96, 96, 96]
+  class_names: ["background", "brain tumor"]
+
+model:
+  in_channels: 1
+  num_classes: 2
+  base_channels: 16
+  proto_dim: 32
+  text_embed_dim: 512
+
+train:
+  cuda: true
+  max_iterations: 8000
+  batch_size: 4
+  labeled_batch_size: 2
+  num_workers: 4
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  ema_decay: 0.99
+  log_interval: 20
+  save_interval: 1000
+  output_dir: checkpoints/brats2019_20p
+
+loss:
+  consistency_weight: 1.0
+  consistency_rampup: 2000
+  urm_weight: 0.2
+  clip_weight: 0.3
+  pa_lower_q: 0.05
+  pa_upper_q: 0.40
+  ambiguous_percentile: 0.70
